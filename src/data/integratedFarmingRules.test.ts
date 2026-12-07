@@ -16,9 +16,13 @@ test('Compatible irrigated paddy farmer gets compatible Rice-Fish & Crop-Mushroo
   );
 
   const riceFish = results.find((r) => r.systemId === 'rice-fish');
-  assert.ok(riceFish);
+  if (!riceFish) {
+    assert.fail('Expected rice-fish evaluation result to be present');
+  }
   assert.equal(riceFish.status, 'compatible');
-  assert.ok(riceFish.scoreBreakdown);
+  if (!riceFish.scoreBreakdown) {
+    assert.fail('Expected rice-fish scoreBreakdown for compatible system');
+  }
   assert.ok(riceFish.scoreBreakdown.totalScore >= 70);
   assert.match(
     riceFish.scoreBreakdown.disclaimer,
@@ -26,16 +30,21 @@ test('Compatible irrigated paddy farmer gets compatible Rice-Fish & Crop-Mushroo
   );
 
   const cropMushroom = results.find((r) => r.systemId === 'crop-mushroom');
-  assert.ok(cropMushroom);
+  if (!cropMushroom) {
+    assert.fail('Expected crop-mushroom evaluation result to be present');
+  }
   assert.equal(cropMushroom.status, 'compatible');
 });
 
 test('Incompatible high-pesticide rainfed farmer fails Rice-Fish and Horticulture-Apiculture', () => {
   const profile = EXAMPLE_PROFILES[1];
-  const riceFishSpec = INTEGRATED_SYSTEMS.find((s) => s.id === 'rice-fish')!;
+  const riceFishSpec = INTEGRATED_SYSTEMS.find((s) => s.id === 'rice-fish');
   const apicultureSpec = INTEGRATED_SYSTEMS.find(
     (s) => s.id === 'horticulture-apiculture'
-  )!;
+  );
+  if (!riceFishSpec || !apicultureSpec) {
+    assert.fail('Expected rice-fish and horticulture-apiculture specs to exist');
+  }
 
   const rfResult = evaluateIntegratedSystem(
     riceFishSpec,
@@ -57,7 +66,10 @@ test('Incompatible high-pesticide rainfed farmer fails Rice-Fish and Horticultur
 
 test('Incomplete farmer profile returns needs_more_information instead of passing or failing', () => {
   const profile = EXAMPLE_PROFILES[2];
-  const riceFishSpec = INTEGRATED_SYSTEMS.find((s) => s.id === 'rice-fish')!;
+  const riceFishSpec = INTEGRATED_SYSTEMS.find((s) => s.id === 'rice-fish');
+  if (!riceFishSpec) {
+    assert.fail('Expected rice-fish spec to exist');
+  }
 
   const result = evaluateIntegratedSystem(
     riceFishSpec,

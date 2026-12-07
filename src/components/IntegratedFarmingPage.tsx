@@ -55,16 +55,6 @@ const ACTIVITY_CATEGORIES = [
   'Other aquaculture and specialized farming',
 ] as const;
 
-interface FarmerActivityItem {
-  id: string;
-  category: string;
-  speciesOrCrop: string;
-  scaleLabel: string;
-  seasonOrCycle: string;
-  infrastructure: string;
-  byproducts: string;
-}
-
 const EVIDENCE_BADGE: Record<
   EvidenceStatus,
   { label: string; className: string }
